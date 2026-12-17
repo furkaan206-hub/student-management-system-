@@ -1,0 +1,137 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Student Management System{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ===== Hero ===== */
+    .hero {
+        text-align: center;
+        padding: 60px 20px 40px;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+        margin-bottom: 16px;
+    }
+
+    .hero h2 {
+        font-size: 1.8rem;
+        color: #3498db;
+        margin-bottom: 12px;
+    }
+
+    .hero p {
+        font-size: 1.15rem;
+        color: #555;
+        max-width: 600px;
+        margin: 0 auto 32px;
+        line-height: 1.6;
+    }
+
+    .hero ul {
+        list-style: none;
+        margin: 0 auto 32px;
+    }
+
+    .hero li {
+        color: #555;
+        line-height: 1.8;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 13px 32px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+        background: #3498db;
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+    }
+
+    .btn-primary:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+    }
+
+    /* ===== Cards ===== */
+    .cards {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        padding: 20px 0 60px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        background: #fff;
+        width: 280px;
+        border-radius: 12px;
+        padding: 35px 25px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .card .icon {
+        font-size: 2.6rem;
+        margin-bottom: 18px;
+    }
+
+    .card h3 {
+        color: #2c3e50;
+        margin-bottom: 12px;
+    }
+
+    .card p {
+        color: #7f8c8d;
+        font-size: 0.92rem;
+        line-height: 1.5;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Student Management System</h1>
+    <h2>Students</h2>
+    <ul>
+        {% for student in students %}
+        <li>{{ student.name }} {{ student.course }} {{ student.email }} {{ student.age }}</li>
+        {% empty %}
+        <li>No students have been added yet.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'add_student' %}" class="btn btn-primary">Get Started &rarr;</a>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <div class="icon">&#127891;</div>
+        <h3>Manage Students</h3>
+        <p>Add, edit and view student profiles with full details in a clean interface.</p>
+    </div>
+    <div class="card">
+        <div class="icon">&#128218;</div>
+        <h3>Organize Courses</h3>
+        <p>Keep track of all your courses, assignments and class schedules easily.</p>
+    </div>
+    <div class="card">
+        <div class="icon">&#128202;</div>
+        <h3>Track Performance</h3>
+        <p>View grades and performance insights to help students stay on the right track.</p>
+    </div>
+</section>
+{% endblock %}
